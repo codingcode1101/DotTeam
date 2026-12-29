@@ -190,7 +190,6 @@
             <button class="btn primary" id="send-chat-btn" data-agent-id="${esc(agent.id)}" ${ui.busy ? 'disabled' : ''}>SSE 流式执行</button>
           </div>
         </div>
-        ${window.DotTeamV4.renderCrossGrantsPanel(serverState, wsObj.workspaceId)}
       </div>`;
   }
 
@@ -352,7 +351,6 @@
             <button class="btn primary" id="send-group-btn" data-group-id="${esc(group.id)}">委派双审 Handoff</button>
           </div>
         </div>
-        ${window.DotTeamV4.renderCrossGrantsPanel(serverState, wsObj.workspaceId)}
       </div>`;
   }
 
@@ -712,7 +710,6 @@
             </div>
           </div>
         </div>
-        ${window.DotTeamV4.renderCrossGrantsPanel(serverState, wsObj.workspaceId)}
       </div>`;
   }
 

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DotTeam · 在线交互演示工作台（Live Showcase）</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .showcase-ribbon {
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.22), rgba(16, 185, 129, 0.16));
+      border-bottom: 1px solid var(--border);
+      color: var(--fg-strong);
+      font-size: 12px;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .showcase-ribbon a {
+      color: var(--brand);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .showcase-ribbon a:hover { text-decoration: underline; }
+    .shell { height: calc(100dvh - 33px); }
+    .main-col { height: calc(100dvh - 33px); }
+  </style>
+</head>
+<body>
+  <div class="showcase-ribbon">
+    <span>🚀 <strong>DotTeam 在线免登录交互沙箱</strong> — 浏览器内存状态机完整复刻后端契约（CAS <code>409</code> / SHA-256 <code>Call Intent</code> / <code>Crash Recovery</code> / <code>SSE</code> / 6/6 快照评测）</span>
+    <span><a href="https://github.com/codingcode1101/DotTeam" target="_blank" rel="noopener">GitHub 源码 (FastAPI + SQLite WAL/FTS5) ↗</a></span>
+  </div>
+  <div id="app"></div>
+  <script src="./mock-api.js"></script>
+  <script src="./views_v4.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -13,6 +13,19 @@
 
 Clean-room Python / FastAPI / SQLite full-stack implementation · Zero-config offline Mock Function-Calling + Optional Live OpenAI-Compatible APIs (OpenAI / DeepSeek / GLM / Qwen)
 
+<br/>
+
+[![Live Interactive Showcase](https://img.shields.io/badge/🚀_Live_Showcase-在线交互演示工作台_(免登录)-0284c7?style=for-the-badge)](https://codingcode1101.github.io/DotTeam/)
+
+**👉 [点击直达在线交互体验：https://codingcode1101.github.io/DotTeam/](https://codingcode1101.github.io/DotTeam/)**  
+<sub>免安装免配 Key，在浏览器内直接体验 **SSE Function-Calling 故障演练**（`429` 退避 / 写超时冻结 / `403` 硬拦截）、**`Call Intent` SHA-256 篡改拦截**、**记忆库 `CAS 409` 草稿保护与跨区版本授权失效**、**`Crash Recovery` 强杀恢复** 及 **6/6 离线评测**（源码见 <a href="./showcase"><code>./showcase</code></a>；完整 SQLite WAL/FTS5 与真实 LLM 请克隆本地运行）</sub>
+
+<br/>
+
+[![DotTeam Live Demo Preview](./docs/demo/dotteam-preview.gif)](https://github.com/codingcode1101/DotTeam/raw/main/docs/demo/dotteam-demo.mp4)
+
+<sub>Click the preview above to watch/download the full 720p 23s real-backend demo video (<code>docs/demo/dotteam-demo.mp4</code>, 1.05 MB)</sub>
+
 </div>
 
 ---
