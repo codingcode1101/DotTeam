@@ -2,16 +2,17 @@
 
 # DotTeam
 
-**A controllable, durable Multi-Agent & Personal AI Coordinator Workbench — with SQLite FTS5 + CAS optimistic-lock memory, version-pinned cross-workspace grants, SHA-256 parameter-locked Call Intent approvals, crash recovery, and clean-snapshot offline benchmarks.**
+**可控、可持久化、可验证的多智能体与个人 AI 协调员工作台 — SQLite FTS5 + CAS 乐观锁记忆、跨工作区版本绑定授权、SHA-256 参数锁定 Call Intent 审批、强杀崩溃恢复与 6/6 干净快照离线评测。**
 
 [![CI](https://github.com/codingcode1101/DotTeam/actions/workflows/ci.yml/badge.svg)](https://github.com/codingcode1101/DotTeam/actions/workflows/ci.yml)
+[![Pages](https://github.com/codingcode1101/DotTeam/actions/workflows/pages.yml/badge.svg)](https://codingcode1101.github.io/DotTeam/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue)](./pyproject.toml)
 [![FastAPI](https://img.shields.io/badge/FastAPI-SQLite%20WAL%2FFTS5-009688)](./backend/main.py)
 [![Tests](https://img.shields.io/badge/tests-18%20passing-success)](./tests/test_workbench.py)
 [![Benchmark](https://img.shields.io/badge/offline%20eval-6%2F6%20(100%25)-brightgreen)](./evals/BENCHMARK_REPORT.md)
 
-Clean-room Python / FastAPI / SQLite full-stack implementation · Zero-config offline Mock Function-Calling + Optional Live OpenAI-Compatible APIs (OpenAI / DeepSeek / GLM / Qwen)
+**简体中文** | [English](./README.en.md)
 
 <br/>
 
@@ -22,132 +23,128 @@ Clean-room Python / FastAPI / SQLite full-stack implementation · Zero-config of
 
 <br/>
 
-[![DotTeam Live Demo Preview](./docs/demo/dotteam-preview.gif)](https://github.com/codingcode1101/DotTeam/raw/main/docs/demo/dotteam-demo.mp4)
+[![DotTeam 真实后端演示预览](./docs/demo/dotteam-preview.gif)](https://github.com/codingcode1101/DotTeam/raw/main/docs/demo/dotteam-demo.mp4)
 
-<sub>Click the preview above to watch/download the full 720p 23s real-backend demo video (<code>docs/demo/dotteam-demo.mp4</code>, 1.05 MB)</sub>
+<sub>点击上方预览图观看 / 下载完整 720p 23s 真实后端运行演示视频（<code>docs/demo/dotteam-demo.mp4</code>，1.05 MB）</sub>
 
 </div>
 
 ---
 
-## Why DotTeam?
+## 为什么做 DotTeam？
 
-Most multi-agent demos are either stateless prompt wrappers or frontend-only mocks. **DotTeam** turns the core reliability patterns of a personal AI coordinator into verifiable backend state machines and SQLite constraints — no prompt-only "please don't do X" guardrails:
+大多数多智能体 Demo 要么是无状态的 Prompt 套壳，要么只是前端本地假模拟。**DotTeam** 把个人 AI 协调员最关键的工程可靠性机制，全部落地成**后端代码级门禁与 SQLite 数据库约束**，而不是脆弱的提示词口头嘱咐：
 
 ```text
-  [1. Tool Boundary]     OpenAI `tools` Manifest (physical unmount) + `before_tool_call_guard` (HTTP 403)
+  [1. 工具安全边界]  OpenAI `tools` 物理不挂载 + `before_tool_call_guard` 代码层硬拦截 (HTTP 403)
           │
           ▼
-  [2. Durable Runtime]   Single-Writer Lock + Idempotency-Key + 429 Read Backoff vs. Write `ambiguous_frozen`
+  [2. 持久化运行时]  会话单写者锁 + Idempotency-Key 防重 + 只读 `429` 退避 vs 写超时 `ambiguous_frozen`
           │
           ▼
-  [3. Human-in-the-Loop] Canonical JSON SHA-256 Call Intent + Zero-Memory Suspend + In-Place Checkpoint Wakeup
+  [3. 人在回路审批]  Canonical JSON SHA-256 Call Intent + 零内存挂起 + 检查点原位唤醒续跑
           │
           ▼
-  [4. Memory Governance] Isolated SQLite FTS5 + CAS `409` Draft Protection + Tombstone + Version-Pinned Grants
+  [4. 记忆治理引擎]  物理隔离 SQLite FTS5 + CAS `409` 草稿保护 + Tombstone 软删 + 跨区版本绑定授权
           │
           ▼
-  [5. Context & Evals]   Head/Tail Artifact Offload + `<conversation-summary>` + Telemetry Fuse + 6/6 Snapshot Evals
+  [5. 上下文与评测]  超长工具头尾截断落盘 + `<conversation-summary>` 压缩 + 追踪熔断 + 6/6 快照评测
 ```
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full state machine diagrams and database invariants.
+完整状态机与数据库不变量见 [ARCHITECTURE.md](./ARCHITECTURE.md)。
 
 ---
 
-## Verified Engineering Metrics
+## 已验证的工程指标
 
-All metrics below are reproduced offline via `uv run pytest -v` and `uv run python evals/run_evals.py` (zero API cost):
+所有数据均通过 `uv run pytest -v` 与 `uv run python evals/run_evals.py` 在本地离线干净快照中实测复现（零 API 费用）：
 
-| Metric / Mechanism | Verified Result | Evidence |
+| 指标 / 机制 | 实测结果 | 代码 / 报告证据 |
 | :--- | :--- | :--- |
-| **End-to-End Test Suite** | **18 passed / 0 failed** (4.85s) | [tests/test_workbench.py](./tests/test_workbench.py) |
-| **Clean-Snapshot Regression Evals** | **6/6 (100% PASS)** in **827.3 ms** (zero live DB pollution) | [evals/BENCHMARK_REPORT.md](./evals/BENCHMARK_REPORT.md) |
-| **Security & Tamper Block Rate** | **100.0%** (unmounted `BLOCKED` tool `403` + forged `SHA-256` intent `409`) | `backend/durable_runtime.py` |
-| **Side-Effect Safety Rate** | **100.0%** (`L1` read `429` backoff retry vs. `L3` write timeout `ambiguous_frozen`) | `backend/durable_runtime.py` |
-| **Memory CAS Consistency** | **100.0%** (cross-workspace isolation + atomic `expectedRevision` → `409`) | `backend/services.py` |
-| **Oversized Tool Token Reduction** | **83.1%** (head/tail truncation + SHA-256 `.log` artifact offload) | `backend/context_engine.py` |
-| **Multi-Turn History Compression** | **53.0%** (`<conversation-summary>` XML rolling compaction) | `backend/context_engine.py` |
-| **Telemetry Fuse Bypass Latency** | **76.77 ms** under simulated 400 ms hanging exporter (main run unaffected) | `backend/observability.py` |
+| **端到端自动化测试** | **18 passed / 0 failed**（4.85s） | [tests/test_workbench.py](./tests/test_workbench.py) |
+| **干净快照回归评测** | **6/6（100% PASS）**，耗时 **827.3 ms**（对线上主库零污染） | [evals/BENCHMARK_REPORT.md](./evals/BENCHMARK_REPORT.md) |
+| **越权与篡改拦截率** | **100.0%**（未挂载 `BLOCKED` 工具 `403` + 伪造 `SHA-256` 审批 `409`） | `backend/durable_runtime.py` |
+| **副作用容错安全率** | **100.0%**（`L1` 只读 `429` 退避重试 vs `L3` 写超时 `ambiguous_frozen`） | `backend/durable_runtime.py` |
+| **记忆 CAS 并发一致性** | **100.0%**（跨工作区零泄漏 + 原子 `expectedRevision` → `409`） | `backend/services.py` |
+| **超长工具 Token 节省率** | **83.1%**（头尾截断 + SHA-256 `.log` Artifact 全文落盘） | `backend/context_engine.py` |
+| **多轮历史摘要压缩率** | **53.0%**（`<conversation-summary>` XML 滚动压缩） | `backend/context_engine.py` |
+| **追踪器卡死熔断耗时** | **76.77 ms**（模拟 400 ms 卡死追踪端，主链零阻塞） | `backend/observability.py` |
 
 ---
 
-## Key Features (中文速览)
+## 核心特性
 
-- **Native Function-Calling Dual-Mode Loop**：标准 OpenAI `tools` 多轮工具调用协议（`messages → tool_calls → tool_call_id → messages`），可在 `#/settings` 填入任意 OpenAI 兼容 API（DeepSeek / 智谱 GLM / 通义千问 / OpenAI）实时运行，留空自动切换同协议确定性 Mock 引擎。
-- **Pi-style Durable Checkpoints & Crash Recovery**：会话级单写者锁、`Idempotency-Key` 幂等防重与参数篡改 `409` 拦截；启动期与手动 **Crash Recovery 扫描器**（只读断点自动续跑、外部写窗口崩溃自动冻结为 `ambiguous_frozen` 防重入）。
-- **Workspace Memory v2**：物理工作区隔离 + SQLite **FTS5** 全文检索 + 原子 SQL **CAS 乐观锁**（`HTTP 409 revision_conflict` 保护用户未保存草稿）+ **Tombstone 软删审计链** + **跨工作区版本绑定授权**（源条目一旦修订或删除，旧授权立刻变为 `STALE_INVALIDATED` 自动退出召回）。
-- **Call Intent Parameter-Bound Approval & Multi-Agent Dual-Audit**：高危写操作按 Canonical JSON 计算 `params_sha256`，篡改/重放均 `409` 拦截；群聊支持步数预算上限（`429`）、待审批挂起让槽（`409`）与零写权限独立质检官（`VERIFIED_PASS`）双审。
-- **Complete Interactive Workbench UI**：三栏深浅色工作台、`⌘K / Ctrl+K` 全局命令面板、`+` 动态新建隔离智能体/群聊、6 档故障注入演练台、`#/runs` 检查点与冻结对账账本、`#/evals` 回归评测消融对比、`#/work` 持续目标与 Cron 例行任务。
+1. **原生 Function-Calling 双模引擎（Live / Mock）**：标准 OpenAI `tools` 多轮工具调用协议（`messages → tool_calls → tool_call_id → messages`），可在 `#/settings` 填入任意 OpenAI 兼容接口（DeepSeek / 智谱 GLM / 通义千问 / OpenAI）切入真模型推理，留空即使用同协议确定性 Mock 替身。
+2. **Pi 风格 Durable 检查点与强杀崩溃恢复（Crash Recovery）**：会话级单写者锁、`Idempotency-Key` 幂等防重与参数篡改 `409` 拦截；启动期与手动扫描遗留锁——只读断点自动跳过已完成步骤续跑，外部写窗口崩溃自动冻结为 `ambiguous_frozen` 严禁盲目重放。
+3. **Workspace Memory v2**：物理工作区隔离 + SQLite **FTS5** 全文检索 + 原子 SQL **CAS 乐观锁**（`HTTP 409 revision_conflict` 保护用户编辑草稿）+ **Tombstone 墓碑软删审计链** + **跨工作区版本绑定授权**（源条目一旦修订或删除，旧授权立刻变为 `STALE_INVALIDATED` 并停止召回）。
+4. **Call Intent 参数绑定审批与受控多 Agent 群聊**：高危写操作按 Canonical JSON 计算 `params_sha256`，篡改/重放均 `409` 拦截；群聊支持步数预算上限（`429`）、待审批挂起让槽（`409`）与永久零写权限独立质检官（`VERIFIED_PASS`）双审。
+5. **完整交互式三栏工作台**：浅色/深色主题切换、`⌘K / Ctrl+K` 全局命令面板、`+` 动态新建隔离智能体/群聊、6 档故障注入演练栏、`#/runs` 检查点与冻结对账账本、`#/evals` 消融对照报告、`#/work` 持续目标与 Cron 例行任务。
 
 ---
 
-## Quick Start
+## 快速开始
 
-Requires Python `>=3.11` and [`uv`](https://docs.astral.sh/uv/).
+环境要求：Python `>=3.11` 与 [`uv`](https://docs.astral.sh/uv/)。
 
 ```bash
 git clone https://github.com/codingcode1101/DotTeam.git
 cd DotTeam
 
-# 1. Install dependencies
+# 1. 安装依赖
 uv sync
 
-# 2. (Optional) Configure a live OpenAI-compatible LLM
+# 2. （可选）配置真实 OpenAI 兼容大模型
 cp .env.example .env
 
-# 3. Start the full-stack workbench
+# 3. 启动全栈工作台
 uv run uvicorn backend.main:app --host 127.0.0.1 --port 8090
 ```
 
-Open **http://127.0.0.1:8090** in your browser. Press `Ctrl+K` / `⌘K` for the command palette, or use the top bar button to reset the SQLite seed database at any time.
+浏览器打开 **http://127.0.0.1:8090**。按 `Ctrl+K` / `⌘K` 唤起全局搜索面板，右上角支持随时一键重置 SQLite 种子数据。
 
-### Run Tests & Offline Benchmarks
+### 运行测试与离线评测
 
 ```bash
-# Run all 18 end-to-end tests
+# 运行全部 18 项端到端自动化测试
 uv run pytest -v
 
-# Reproduce the 6-case clean-snapshot benchmark report
+# 复现 6 用例干净快照回归评测并重新生成报告
 uv run python evals/run_evals.py
 ```
 
 ---
 
-## Project Layout
+## 目录结构
 
 ```text
 .
 ├── backend/
-│   ├── main.py              # FastAPI routes, SSE streaming, startup Crash Recovery
-│   ├── db.py                # SQLite WAL + FTS5 schema & seed data
-│   ├── services.py          # Memory v2 (CAS/Tombstone/Grants), Call Intent, Groups, Goals
-│   ├── durable_runtime.py   # Multi-turn Function-Calling loop, 4-tier recovery, Crash Scanner
-│   ├── llm_provider.py      # OpenAI-compatible Live provider + ScriptedMockToolModel
-│   ├── context_engine.py    # Head/tail artifact offload & <conversation-summary> compaction
-│   ├── observability.py     # Byte-capped non-blocking trace spans with timeout fuse
-│   └── evals_runner.py      # Isolated temp-SQLite regression benchmark runner
-├── frontend/
-│   ├── index.html           # Workbench shell
-│   ├── styles.css           # Light/Dark design tokens & responsive layout
-│   ├── views_v4.js          # SVG avatars, ⌘K palette, create modal, Goals/Settings/Grants UI
-│   └── app.js               # Hash routing, SSE frame parser, fault drills & state binding
-├── evals/
-│   ├── run_evals.py         # CLI benchmark reproducer
-│   └── BENCHMARK_REPORT.md  # Verified offline benchmark output
-├── tests/
-│   └── test_workbench.py    # 18 end-to-end automated tests
-├── ARCHITECTURE.md          # State machine diagrams & engineering invariants
-├── .github/workflows/ci.yml # GitHub Actions CI (Python 3.12 & 3.13)
+│   ├── main.py              # FastAPI 路由、SSE 流式接口与启动期 Crash Recovery
+│   ├── db.py                # SQLite WAL + FTS5 表结构与种子数据
+│   ├── services.py          # 记忆 v2 (CAS/Tombstone/跨区授权)、Call Intent、群聊与目标
+│   ├── durable_runtime.py   # 多轮 Function-Calling 循环、四级容错与崩溃恢复扫描器
+│   ├── llm_provider.py      # OpenAI 兼容 Live 提供方 + ScriptedMockToolModel
+│   ├── context_engine.py    # 头尾截断落盘与 <conversation-summary> 滚动压缩
+│   ├── observability.py     # 字节限流 + 超时熔断非阻塞 Trace 记录器
+│   └── evals_runner.py      # 独立临时 SQLite 干净快照回归评测器
+├── frontend/                # 真实后端连接的三栏工作台前端（Vanilla JS + CSS）
+├── showcase/                # 零后端浏览器内存沙箱（自动部署至 GitHub Pages）
+├── docs/demo/               # 真实后端录制的演示视频 dotteam-demo.mp4 与预览 GIF
+├── evals/                   # 离线评测 CLI 与实测报告 BENCHMARK_REPORT.md
+├── tests/                   # 18 项端到端自动化测试
+├── ARCHITECTURE.md          # 状态机图与核心工程不变量
+├── .github/workflows/       # CI (Python 3.12/3.13) 与 GitHub Pages 自动部署
 ├── .env.example
 └── LICENSE                  # MIT
 ```
 
 ---
 
-## Scope, Boundaries & Attribution
+## 边界说明与致谢
 
-- **Offline vs. Live verification**: The 18 automated tests and 6/6 benchmark metrics run deterministically against local temporary SQLite snapshots and the protocol-identical `ScriptedMockToolModel`. Live OpenAI-compatible `/chat/completions` Function Calling is implemented and configurable via `.env` or `#/settings` (`API Key` stays in process memory only), and is not exercised in CI to keep builds credential-free and reproducible.
-- **Inspiration**: Architectural concepts (durable checkpoints, zero-memory approval suspension, workspace-isolated CAS memory, controlled multi-agent handoff budgets, and non-blocking telemetry fuses) were studied from the public **OpenDot** design demo and re-implemented cleanly from scratch in Python / FastAPI / SQLite as an independent engineering portfolio project.
+- **离线验证与在线调用边界**：仓库中 18 项测试与 6/6 评测指标均基于本地临时 SQLite 快照与同协议 `ScriptedMockToolModel` 确定性复现。在线真实 OpenAI 兼容 `/chat/completions` Function Calling 已实现并可通过 `.env` 或 `#/settings` 启用（API Key 仅驻留进程内存、绝不写库）；CI 中保持零凭证离线跑通。
+- **在线沙箱说明**：`https://codingcode1101.github.io/DotTeam/` 通过 `showcase/mock-api.js` 在浏览器内存复刻完整后端状态机契约，方便免登录直观体验。
+- **灵感致谢**：核心工程设计理念（Durable 检查点、零内存审批挂起、工作区隔离 CAS 记忆、多 Agent 预算控制与追踪熔断）借鉴自公开的 **OpenDot** 设计演示，并由作者使用 Python / FastAPI / SQLite 从零进行 Clean-room 独立实现。
 
 ## License
 
