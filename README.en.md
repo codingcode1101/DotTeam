@@ -25,7 +25,7 @@
 
 [![DotTeam Live Demo Preview](./docs/demo/dotteam-preview.gif)](https://github.com/codingcode1101/DotTeam/raw/main/docs/demo/dotteam-demo.mp4)
 
-<sub>Click the preview above to watch/download the full 720p 23s real-backend demo video (<code>docs/demo/dotteam-demo.mp4</code>, 1.05 MB)</sub>
+<sub>Click the preview above to watch/download the full 1080p 50s demo video with ambient audio &amp; real-backend captures (<code>docs/demo/dotteam-demo.mp4</code>, 1.90 MB)</sub>
 
 </div>
 

@@ -25,7 +25,7 @@
 
 [![DotTeam 真实后端演示预览](./docs/demo/dotteam-preview.gif)](https://github.com/codingcode1101/DotTeam/raw/main/docs/demo/dotteam-demo.mp4)
 
-<sub>点击上方预览图观看 / 下载完整 720p 23s 真实后端运行演示视频（<code>docs/demo/dotteam-demo.mp4</code>，1.05 MB）</sub>
+<sub>点击上方预览图观看 / 下载完整 1080p 50s 演示视频（含环境音与真实后端实录，`docs/demo/dotteam-demo.mp4`，1.90 MB）</sub>
 
 </div>
 
